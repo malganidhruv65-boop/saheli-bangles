@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Saheli Bangles</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .about-hero {
+            background: linear-gradient(135deg, #d946a6 0%, #ffd700 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .about-hero p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .about-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: #d946a6;
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-top: 50px;
+        }
+
+        .about-content img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(217, 70, 166, 0.2);
+        }
+
+        .about-text {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        .about-text h3 {
+            font-size: 20px;
+            color: #1a1a1a;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .about-text ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .about-text li {
+            padding-left: 25px;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .about-text li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #d946a6;
+            font-weight: bold;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .value-card {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            background: white;
+            box-shadow: 0 10px 25px rgba(217, 70, 166, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .value-icon {
+            font-size: 40px;
+            color: #d946a6;
+            margin-bottom: 15px;
+        }
+
+        .value-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+
+        .value-desc {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .member-image {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #d946a6 0%, #ffd700 100%);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+        }
+
+        .member-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+
+        .member-role {
+            color: #d946a6;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .member-bio {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+            background: linear-gradient(135deg, #d946a6 0%, #ffd700 100%);
+            padding: 60px 30px;
+            border-radius: 12px;
+            color: white;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 40px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .cta-section {
+            background: #f9f9f9;
+            padding: 60px 20px;
+            text-align: center;
+            margin-top: 60px;
+            border-radius: 12px;
+        }
+
+        .cta-section h2 {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .cta-btn {
+            background: #d946a6;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            background: #c1358a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(217, 70, 166, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .about-hero h1 {
+                font-size: 32px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-gem"></i>
+                <span>Saheli Bangles</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="#about" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search..." id="searchInput">
+                    <button type="button" onclick="performSearch()"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="cart-icon" onclick="cartClick()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </div>
+                <div class="user-menu-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-dropdown" id="userDropdown" style="display: none;">
+                    <a href="profile.html">My Profile</a>
+                    <a href="orders.html">My Orders</a>
+                    <a href="wishlist.html">My Wishlist</a>
+                    <hr>
+                    <a href="#" onclick="logout()">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="about-hero">
+        <h1>About Saheli Bangles</h1>
+        <p>Bringing elegance, tradition, and modern style to every woman across India</p>
+    </div>
+
+    <!-- Our Story Section -->
+    <div class="about-section">
+        <h2 class="section-title" style="margin-top: 0;">Our Story</h2>
+        <div class="about-content">
+            <div>
+                <img src="https://via.placeholder.com/400?text=Saheli+Story" alt="Our Story">
+            </div>
+            <div class="about-text">
+                <p>
+                    Saheli Bangles was founded with a passion to celebrate the beauty and femininity of Indian women. 
+                    We believe that jewelry is more than just decoration—it's a form of self-expression, tradition, 
+                    and empowerment.
+                </p>
+                <p>
+                    Starting from a small design studio in Mumbai, we've grown into a trusted name in artificial 
+                    jewelry across India. Our collection celebrates both traditional Indian designs and contemporary 
+                    fashion, making beautiful accessories accessible to everyone.
+                </p>
+                <h3>Why Choose Saheli Bangles?</h3>
+                <ul>
+                    <li>High-quality artificial jewelry at affordable prices</li>
+                    <li>Authentic traditional and contemporary designs</li>
+                    <li>All-India delivery with hassle-free returns</li>
+                    <li>Responsive customer service</li>
+                    <li>Secure payment and data protection</li>
+                    <li>Trending collections updated weekly</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Our Values Section -->
+    <div class="about-section">
+        <h2 class="section-title">Our Values</h2>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="value-title">Quality</div>
+                <p class="value-desc">Premium artificial jewelry that looks and feels luxurious</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <div class="value-title">Trust</div>
+                <p class="value-desc">Transparent pricing, secure payments, and honest business practices</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="value-title">Community</div>
+                <p class="value-desc">Empowering women and celebrating our diverse customer community</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="value-title">Sustainability</div>
+                <p class="value-desc">Eco-friendly practices and responsible business operations</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Section -->
+    <div class="about-section">
+        <h2 class="section-title">Meet Our Team</h2>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="member-image">👩‍💼</div>
+                <div class="member-name">Priya Sharma</div>
+                <div class="member-role">Founder & CEO</div>
+                <p class="member-bio">10+ years of experience in jewelry design and ecommerce</p>
+            </div>
+            <div class="team-member">
+                <div class="member-image">👩‍🎨</div>
+                <div class="member-name">Anjali Desai</div>
+                <div class="member-role">Head of Design</div>
+                <p class="member-bio">Passionate about blending tradition with contemporary fashion</p>
+            </div>
+            <div class="team-member">
+                <div class="member-image">👩‍💻</div>
+                <div class="member-name">Neha Gupta</div>
+                <div class="member-role">Customer Experience Lead</div>
+                <p class="member-bio">Dedicated to ensuring every customer has an amazing experience</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Section -->
+    <div class="about-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>50K+</h3>
+                <p>Happy Customers</p>
+            </div>
+            <div class="stat-item">
+                <h3>500+</h3>
+                <p>Product Designs</p>
+            </div>
+            <div class="stat-item">
+                <h3>28</h3>
+                <p>States Covered</p>
+            </div>
+            <div class="stat-item">
+                <h3>4.6★</h3>
+                <p>Average Rating</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="about-section">
+        <div class="cta-section">
+            <h2>Ready to Add Some Sparkle to Your Life?</h2>
+            <p>Explore our beautiful collections and find the perfect jewelry for every occasion</p>
+            <a href="products.html" class="cta-btn">
+                <i class="fas fa-shopping-bag"></i> Shop Now
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Saheli Bangles</h3>
+                <p>Authentic artificial bangles and jewelry for every celebration.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#faq">FAQs</a></li>
+                    <li><a href="#shipping">Shipping Info</a></li>
+                    <li><a href="#returns">Returns</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect With Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Saheli Bangles. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script>
+        // User menu toggle
+        document.querySelector('.user-menu-icon').addEventListener('click', function() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.user-menu-icon') && !event.target.closest('#userDropdown')) {
+                document.getElementById('userDropdown').style.display = 'none';
+            }
+        });
+
+        // Cart and search functions
+        function cartClick() {
+            window.location.href = 'cart.html';
+        }
+
+        function performSearch() {
+            const query = document.getElementById('searchInput').value;
+            if (query.trim()) {
+                window.location.href = `products.html?search=${encodeURIComponent(query)}`;
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            showNotification('Logged out successfully', 'success');
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 500);
+        }
+    </script>
+</body>
+</html>

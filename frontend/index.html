@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saheli Bangles - Artificial Bangles & Jewellery Store</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <h1><i class="fas fa-ring"></i> Saheli Bangles</h1>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search bangles, jewellery...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+
+                <div class="nav-links">
+                    <a href="index.html" class="active">Home</a>
+                    <a href="products.html">Products</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+
+                <div class="nav-icons">
+                    <button id="wishlistBtn" class="icon-btn" title="Wishlist">
+                        <i class="far fa-heart"></i>
+                        <span class="badge" id="wishlistCount">0</span>
+                    </button>
+                    <button id="cartBtn" class="icon-btn" title="Shopping Cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="cartCount">0</span>
+                    </button>
+                    <button id="userMenuBtn" class="icon-btn" title="Account">
+                        <i class="fas fa-user"></i>
+                    </button>
+                </div>
+
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- User Dropdown Menu -->
+    <div class="user-dropdown" id="userDropdown">
+        <p id="userStatus">
+            <a href="login.html">Login</a> | <a href="register.html">Register</a>
+        </p>
+        <hr>
+        <a href="profile.html" id="profileLink" style="display:none;"><i class="fas fa-user"></i> My Profile</a>
+        <a href="orders.html" id="ordersLink" style="display:none;"><i class="fas fa-box"></i> My Orders</a>
+        <a href="wishlist.html" id="wishlistLink" style="display:none;"><i class="fas fa-heart"></i> Wishlist</a>
+        <a href="#" id="logoutBtn" style="display:none;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Welcome to Saheli Bangles</h2>
+            <p>Discover the Most Beautiful Collection of Artificial Bangles & Jewellery</p>
+            <button class="btn btn-primary" onclick="document.location='products.html'">Shop Now</button>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2>Shop by Category</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-image">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <h3>Bangles</h3>
+                    <a href="products.html?category=Bangles">Explore</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-image">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Earrings</h3>
+                    <a href="products.html?category=Earrings">Explore</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-image">
+                        <i class="fas fa-necklace"></i>
+                    </div>
+                    <h3>Necklaces</h3>
+                    <a href="products.html?category=Necklaces">Explore</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-image">
+                        <i class="fas fa-hand"></i>
+                    </div>
+                    <h3>Bridal Sets</h3>
+                    <a href="products.html?category=Bridal">Explore</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="featured-products">
+        <div class="container">
+            <h2>Featured Products</h2>
+            <div class="products-grid" id="featuredProducts">
+                <!-- Products loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Banner -->
+    <section class="offers-banner">
+        <div class="offer">
+            <h3>🎉 Special Offer</h3>
+            <p>Use code <strong>WELCOME10</strong> for 10% off on your first order</p>
+        </div>
+    </section>
+
+    <!-- New Arrivals Section -->
+    <section class="new-arrivals">
+        <div class="container">
+            <h2>New Arrivals</h2>
+            <div class="products-grid" id="newArrivals">
+                <!-- Products loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers Section -->
+    <section class="bestsellers">
+        <div class="container">
+            <h2>Best Sellers</h2>
+            <div class="products-grid" id="bestsellers">
+                <!-- Products loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <h3>Subscribe to Our Newsletter</h3>
+            <p>Get exclusive deals and latest collection updates delivered to your inbox</p>
+            <div class="newsletter-form">
+                <input type="email" placeholder="Enter your email" id="emailInput">
+                <button class="btn btn-secondary">Subscribe</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Saheli</h4>
+                    <p>Saheli Bangles is India's premier online store for high-quality artificial bangles and jewellery.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> +91-9876543210</p>
+                    <p><i class="fas fa-envelope"></i> info@sahelifrom-bangles.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Saheli Bangles. All rights reserved. | 
+                <a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

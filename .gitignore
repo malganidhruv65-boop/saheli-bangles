@@ -1,0 +1,112 @@
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+pnpm-debug.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.pydevproject
+.settings/
+
+# Build & Production
+dist/
+build/
+.next/
+out/
+.nuxt/
+coverage/
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# System files
+Thumbs.db
+.DS_Store
+*.pid
+*.pid.lock
+
+# Authentication
+credentials.json
+private-key.json
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploads (local file uploads)
+uploads/
+public/uploads/
+
+# Package manager
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# OS specific
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Test Coverage
+.nyc_output/
+coverage/
+
+# Runtime
+.cache/
+.parcel-cache/
+dist/
+
+# Backup files
+*.bak
+*.backup
+~*
+
+# IDE cache
+.eslintcache
+.stylelintcache
+
+# Local development only
+local_storage/
+debug_logs/
+
+# Payment Gateway Test Files
+razorpay_test_keys.json
+stripe_test_keys.json
+
+# Email Configuration
+email_credentials.json
+
+# AWS Credentials (if using)
+aws_credentials.json
+
+# Production database backups
+/backups/
+/exports/
+
+# Sensitive data
+secrets/
+.secrets/
+confidential/

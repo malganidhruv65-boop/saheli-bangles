@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Saheli Bangles</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .contact-hero {
+            background: linear-gradient(135deg, #d946a6 0%, #ffd700 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .contact-hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .contact-hero p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .info-card {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid #d946a6;
+        }
+
+        .info-card-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-card-title i {
+            font-size: 24px;
+            color: #d946a6;
+        }
+
+        .info-card p {
+            color: #666;
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #1a1a1a;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #f0f0f0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #d946a6;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .submit-btn {
+            background: #d946a6;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: #c1358a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(217, 70, 166, 0.3);
+        }
+
+        .faq-section {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .faq-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .faq-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #d946a6;
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .faq-item {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            background: white;
+            box-shadow: 0 5px 15px rgba(217, 70, 166, 0.1);
+        }
+
+        .faq-question {
+            font-weight: bold;
+            color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0;
+        }
+
+        .faq-question i {
+            color: #d946a6;
+            font-size: 16px;
+        }
+
+        .faq-answer {
+            display: none;
+            margin-top: 15px;
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-question i::before {
+            content: '−';
+        }
+
+        .social-section {
+            background: linear-gradient(135deg, #d946a6 0%, #ffd700 100%);
+            padding: 60px 20px;
+            border-radius: 12px;
+            margin-top: 60px;
+            color: white;
+            text-align: center;
+        }
+
+        .social-section h2 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+        }
+
+        .social-links a:hover {
+            background: white;
+            color: #d946a6;
+            transform: translateY(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .contact-hero h1 {
+                font-size: 32px;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-gem"></i>
+                <span>Saheli Bangles</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="#contact" class="active">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search..." id="searchInput">
+                    <button type="button" onclick="performSearch()"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="cart-icon" onclick="cartClick()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </div>
+                <div class="user-menu-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-dropdown" id="userDropdown" style="display: none;">
+                    <a href="profile.html">My Profile</a>
+                    <a href="orders.html">My Orders</a>
+                    <a href="wishlist.html">My Wishlist</a>
+                    <hr>
+                    <a href="#" onclick="logout()">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="contact-hero">
+        <h1>Get In Touch</h1>
+        <p>We'd love to hear from you! Reach out with any questions or feedback</p>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="contact-section">
+        <div class="contact-container">
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <div class="info-card">
+                    <div class="info-card-title">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Visit Us
+                    </div>
+                    <p><strong>Saheli Bangles Head Office</strong></p>
+                    <p>Business Park, Bandra</p>
+                    <p>Mumbai, Maharashtra 400050</p>
+                    <p>India</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-title">
+                        <i class="fas fa-phone"></i>
+                        Call Us
+                    </div>
+                    <p><strong>Customer Support:</strong></p>
+                    <p><a href="tel:+919876543210" style="color: #d946a6; text-decoration: none;">+91 9876 543 210</a></p>
+                    <p><strong>Business Hours:</strong></p>
+                    <p>Monday - Friday: 10:00 AM - 6:00 PM IST</p>
+                    <p>Saturday: 10:00 AM - 4:00 PM IST</p>
+                    <p>Sunday: Closed</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-title">
+                        <i class="fas fa-envelope"></i>
+                        Email Us
+                    </div>
+                    <p><strong>General Inquiries:</strong></p>
+                    <p><a href="mailto:info@sahelibangles.com" style="color: #d946a6; text-decoration: none;">info@sahelibangles.com</a></p>
+                    <p><strong>Customer Support:</strong></p>
+                    <p><a href="mailto:support@sahelibangles.com" style="color: #d946a6; text-decoration: none;">support@sahelibangles.com</a></p>
+                    <p><strong>Feedback & Suggestions:</strong></p>
+                    <p><a href="mailto:feedback@sahelibangles.com" style="color: #d946a6; text-decoration: none;">feedback@sahelibangles.com</a></p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-title">
+                        <i class="fas fa-headset"></i>
+                        Live Chat
+                    </div>
+                    <p>Available during business hours</p>
+                    <p>Average response time: 5-10 minutes</p>
+                    <p style="margin-top: 15px; color: #d946a6; font-weight: bold;">
+                        Chat with us on WhatsApp
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <h2 class="form-title">Send us a Message</h2>
+                <form id="contactForm" onsubmit="handleContactForm(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="(Optional)">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select Subject</option>
+                            <option value="general_inquiry">General Inquiry</option>
+                            <option value="product_question">Product Question</option>
+                            <option value="order_issue">Order Issue</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="complaint">Complaint</option>
+                            <option value="partnership">Partnership Opportunity</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" placeholder="Please tell us how we can help..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="contact-section faq-section">
+        <h2 class="faq-title">Frequently Asked Questions</h2>
+        <div class="faq-grid">
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <i class="fas fa-chevron-right"></i>
+                    What are your shipping times?
+                </div>
+                <div class="faq-answer">
+                    We deliver within 3-5 business days across India. Express delivery options are available. Delivery times may vary during peak seasons.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <i class="fas fa-chevron-right"></i>
+                    What's your return policy?
+                </div>
+                <div class="faq-answer">
+                    We offer 15 days return policy from the date of delivery. Products must be unused, unworn, and in original packaging. Shipping cost will be borne by customer for return.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <i class="fas fa-chevron-right"></i>
+                    Do you ship internationally?
+                </div>
+                <div class="faq-answer">
+                    Currently, we ship only within India. International shipping may be available soon. Sign up for our newsletter to stay updated.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <i class="fas fa-chevron-right"></i>
+                    What payment methods do you accept?
+                </div>
+                <div class="faq-answer">
+                    We accept UPI, Credit Card, Debit Card, Net Banking, and Cash on Delivery. All transactions are secure and encrypted.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <i class="fas fa-chevron-right"></i>
+                    Is my personal information secure?
+                </div>
+                <div class="faq-answer">
+                    Yes, we use industry-standard SSL encryption to protect your data. We never share your information with third parties without consent.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <i class="fas fa-chevron-right"></i>
+                    How do I track my order?
+                </div>
+                <div class="faq-answer">
+                    You can track your order in your profile under "My Orders". You'll also receive tracking updates via email and SMS.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <i class="fas fa-chevron-right"></i>
+                    What if I have a defective product?
+                </div>
+                <div class="faq-answer">
+                    Contact our support team with photos of the defect. We'll arrange a replacement or full refund within 2-3 business days.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <i class="fas fa-chevron-right"></i>
+                    Do you offer bulk orders or wholesale?
+                </div>
+                <div class="faq-answer">
+                    Yes! We offer special pricing for bulk orders. Email us at wholesale@sahelibangles.com for more details.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Social Section -->
+    <div class="contact-section">
+        <div class="social-section">
+            <h2>Follow Us on Social Media</h2>
+            <p style="margin-bottom: 30px;">Stay updated with new collections, offers, and behind-the-scenes content</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/sahelibangles" target="_blank" title="Follow on Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.instagram.com/sahelibangles" target="_blank" title="Follow on Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.twitter.com/sahelibangles" target="_blank" title="Follow on Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="https://www.youtube.com/c/sahelibangles" target="_blank" title="Subscribe on YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="https://www.pinterest.com/sahelibangles" target="_blank" title="Follow on Pinterest">
+                    <i class="fab fa-pinterest-p"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Saheli Bangles</h3>
+                <p>Authentic artificial bangles and jewelry for every celebration.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#faq">FAQs</a></li>
+                    <li><a href="#shipping">Shipping Info</a></li>
+                    <li><a href="#returns">Returns</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect With Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Saheli Bangles. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script>
+        // Toggle FAQ items
+        function toggleFAQ(element) {
+            element.classList.toggle('active');
+        }
+
+        // Handle contact form
+        function handleContactForm(e) {
+            e.preventDefault();
+            
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+
+            // Log the data (in a real app, you would send this to the server)
+            console.log('Contact Form Data:', formData);
+
+            // Show success message
+            showNotification('Thank you for your message! We will get back to you soon.', 'success');
+
+            // Reset form
+            document.getElementById('contactForm').reset();
+        }
+
+        // User menu toggle
+        document.querySelector('.user-menu-icon').addEventListener('click', function() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.user-menu-icon') && !event.target.closest('#userDropdown')) {
+                document.getElementById('userDropdown').style.display = 'none';
+            }
+        });
+
+        // Cart and search functions
+        function cartClick() {
+            window.location.href = 'cart.html';
+        }
+
+        function performSearch() {
+            const query = document.getElementById('searchInput').value;
+            if (query.trim()) {
+                window.location.href = `products.html?search=${encodeURIComponent(query)}`;
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            showNotification('Logged out successfully', 'success');
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 500);
+        }
+    </script>
+</body>
+</html>
